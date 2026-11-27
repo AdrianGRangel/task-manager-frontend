@@ -5,9 +5,10 @@
 - [ ] Nueve pruebas aprobadas.
 - [ ] build y preview aprobados.
 ## Producción
-- [ ] VITE_API_URL usa HTTPS y /api.
-- [ ] CORS_ORIGIN coincide con Frontend.
-- [ ] render.yaml está sincronizado.
+- [ ] En Vercel, VITE_API_URL está configurada como /api.
+- [ ] El rewrite /api está configurado hacia el Backend en vercel.json.
+- [ ] Si se consume la API directamente, CORS_ORIGIN incluye el dominio exacto del Frontend.
+- [ ] render.yaml está sincronizado para despliegues en Render.
 - [ ] Rewrite SPA funciona.
 - [ ] Salud y Atlas responden 200.
 - [ ] Prueba de humo aprobada.

@@ -1,4 +1,14 @@
 # Configuración de despliegue EC3 F3 A12
+## Vercel
+- Build: `pnpm build`
+- Output: `dist`
+- Variable de entorno de Vercel: `VITE_API_URL=/api` (reemplaza cualquier valor absoluto existente).
+- Si `VITE_API_URL` no está definida, el frontend también usa `/api` por defecto.
+- `vercel.json` reenvía `/api/*` a `https://task-api-express.vercel.app/api/*` y las demás rutas a `index.html`.
+- El proxy mantiene las llamadas en el mismo origen del navegador y evita el preflight CORS entre el frontend y la API.
+- Si se cambia el backend, actualiza el destino `/api/:path*` en `vercel.json`.
+- Si se elimina el proxy y se llama a la API directamente, el backend debe permitir el origen exacto del frontend en su configuración CORS, incluyendo los dominios Preview usados para probar.
+
 ## Frontend
 - Repositorio: URL_FRONTEND
 - Rama: main

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { normalizeApiUrl } from "../config/env";
 import { httpRequest, setUnauthorizedHandler } from "../services/http.service";
 const fetchMock = vi.fn<typeof fetch>();
 describe("http.service", () => {
@@ -7,6 +8,12 @@ describe("http.service", () => {
   });
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+  it("completa /api si VITE_API_URL solo contiene el origen", () => {
+    expect(normalizeApiUrl("https://task-api-express.vercel.app")).toBe(
+      "https://task-api-express.vercel.app/api",
+    );
+    expect(normalizeApiUrl()).toBe("/api");
   });
   it("envía Accept y Bearer", async () => {
     fetchMock.mockResolvedValue(

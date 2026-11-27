@@ -1,5 +1,13 @@
-const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
-if (!rawApiUrl) {
-  throw new Error("Falta la variable VITE_API_URL.");
+export function normalizeApiUrl(value?: string): string {
+  const rawApiUrl = value?.trim() || "/api";
+  const normalizedApiUrl = rawApiUrl.replace(/\/+$/, "");
+  if (!normalizedApiUrl) {
+    return "/api";
+  }
+  if (/^https?:\/\/[^/]+$/i.test(normalizedApiUrl)) {
+    return `${normalizedApiUrl}/api`;
+  }
+  return normalizedApiUrl;
 }
-export const API_URL = rawApiUrl.replace(/\/+$/, "");
+
+export const API_URL = normalizeApiUrl(import.meta.env.VITE_API_URL);
