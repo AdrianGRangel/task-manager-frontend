@@ -2,8 +2,8 @@
 ## Vercel
 - Build: `pnpm build`
 - Output: `dist`
-- Variable de entorno de Vercel: `VITE_API_URL=/api` (reemplaza cualquier valor absoluto existente).
-- Si `VITE_API_URL` no está definida, el frontend también usa `/api` por defecto.
+- En producción el frontend usa siempre `/api`, aunque `VITE_API_URL` conserve una URL absoluta antigua.
+- Para desarrollo local, `VITE_API_URL` puede indicar la URL del backend; por defecto usa `/api`.
 - `vercel.json` reenvía `/api/*` a `https://task-api-express.vercel.app/api/*` y las demás rutas a `index.html`.
 - El proxy mantiene las llamadas en el mismo origen del navegador y evita el preflight CORS entre el frontend y la API.
 - Si se cambia el backend, actualiza el destino `/api/:path*` en `vercel.json`.

@@ -1,4 +1,7 @@
-export function normalizeApiUrl(value?: string): string {
+export function resolveApiUrl(value?: string, isProduction = false): string {
+  if (isProduction) {
+    return "/api";
+  }
   const rawApiUrl = value?.trim() || "/api";
   const normalizedApiUrl = rawApiUrl.replace(/\/+$/, "");
   if (!normalizedApiUrl) {
@@ -10,4 +13,7 @@ export function normalizeApiUrl(value?: string): string {
   return normalizedApiUrl;
 }
 
-export const API_URL = normalizeApiUrl(import.meta.env.VITE_API_URL);
+export const API_URL = resolveApiUrl(
+  import.meta.env.VITE_API_URL,
+  import.meta.env.PROD,
+);
