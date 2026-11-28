@@ -50,7 +50,12 @@ function isApiErrorBody(value: unknown): value is ApiErrorBody {
 async function readPayload(response: Response): Promise<unknown> {
   const contentType = response.headers.get("content-type");
   if (!contentType?.includes("application/json")) {
-    return null;
+    throw new HttpError({
+      status: response.status,
+      code: "INVALID_RESPONSE",
+      message:
+        "La API no devolvió JSON. Revisa VITE_API_URL en la configuración de Render y vuelve a desplegar el frontend.",
+    });
   }
   try {
     return await response.json();

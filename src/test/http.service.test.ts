@@ -10,15 +10,15 @@ describe("http.service", () => {
     vi.unstubAllGlobals();
   });
   it("completa /api si VITE_API_URL solo contiene el origen", () => {
-    expect(resolveApiUrl("https://task-api-express.vercel.app")).toBe(
-      "https://task-api-express.vercel.app/api",
+    expect(resolveApiUrl("https://api.example.com")).toBe(
+      "https://api.example.com/api",
     );
     expect(resolveApiUrl()).toBe("/api");
   });
-  it("usa el proxy same-origin de Vercel en producción", () => {
-    expect(
-      resolveApiUrl("https://task-api-express.vercel.app/api", true),
-    ).toBe("/api");
+  it("conserva la URL directa del backend en producción", () => {
+    expect(resolveApiUrl("https://api.example.com/api")).toBe(
+      "https://api.example.com/api",
+    );
   });
   it("envía Accept y Bearer", async () => {
     fetchMock.mockResolvedValue(

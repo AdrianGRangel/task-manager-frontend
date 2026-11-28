@@ -5,8 +5,7 @@
 - [ ] Nueve pruebas aprobadas.
 - [ ] build y preview aprobados.
 ## Producción
-- [ ] En Vercel, VITE_API_URL está configurada como /api.
-- [ ] El rewrite /api está configurado hacia el Backend en vercel.json.
+- [ ] VITE_API_URL está configurada con la URL pública del Backend.
 - [ ] Si se consume la API directamente, CORS_ORIGIN incluye el dominio exacto del Frontend.
 - [ ] render.yaml está sincronizado para despliegues en Render.
 - [ ] Rewrite SPA funciona.
